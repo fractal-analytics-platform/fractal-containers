@@ -40,6 +40,13 @@ print((header + b"." + payload + b"." + signature).decode())
 curl -s --cacert $CA -H "X-SLURM-USER-NAME: test01" -H "X-SLURM-USER-TOKEN: $KEY_TOKEN" $URL/ping \
   | grep -q '"pinged": "UP"'
 
+echo "accounting jobs (slurmdbd), with both tokens"
+for T in "$TOKEN" "$KEY_TOKEN"; do
+  curl -s --cacert $CA -H "X-SLURM-USER-NAME: test01" -H "X-SLURM-USER-TOKEN: $T" -w '\n%{http_code}' \
+    https://localhost:6820/slurmdb/v0.0.40/jobs \
+    | python3 -c 'import json, sys; body, code = sys.stdin.read().rsplit("\n", 1); assert code == "200", code; assert isinstance(json.loads(body)["jobs"], list)'
+done
+
 echo "wrong token (slurm 23.11 returns 500)"
 CODE=$(curl -s -o /dev/null -w '%{http_code}' --cacert $CA \
   -H "X-SLURM-USER-NAME: test01" -H "X-SLURM-USER-TOKEN: wrong" $URL/jobs)

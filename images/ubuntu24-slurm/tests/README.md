@@ -14,6 +14,7 @@ $ export CA=./tls/ca.pem
 $ ./tests/test_slurmrestd.sh 
 ping
 token made from the fixed key, without scontrol
+accounting jobs (slurmdbd), with both tokens
 wrong token (slurm 23.11 returns 500)
 plain http is refused
 python with strict TLS checks (default in python >= 3.13)
