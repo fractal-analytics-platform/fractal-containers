@@ -32,3 +32,13 @@ For a direct test from within the container, run the same but with
 $ export TOKEN=$(scontrol token username=test01 lifespan=600 | sed 's/^SLURM_JWT=//')
 $ export CA=/etc/slurm/tls/ca.pem
 ```
+
+
+## `/slurm` and `/slurmdb` endpoints
+
+The same `slurmrestd` (same HTTPS port `6820`) serves two paths:
+
+- `/slurm/v0.0.40/...` asks `slurmctld` about current jobs, like `squeue`. A finished job disappears from it after a few minutes.
+- `/slurmdb/v0.0.40/...` asks `slurmdbd`, the accounting database, about past jobs, like `sacct`. Finished jobs stay there (e.g. `GET /slurmdb/v0.0.40/jobs`).
+
+Authentication is the same for both: same headers (`X-SLURM-USER-NAME`, `X-SLURM-USER-TOKEN`) and same JWT, so a token made from the fixed test key works for both paths.
