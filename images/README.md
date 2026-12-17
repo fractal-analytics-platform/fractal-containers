@@ -10,7 +10,7 @@ docker run --hostname slurm <id-image>
 
 ## SLURM REST API
 
-`ubuntu24-slurm` also runs `slurmrestd` (API `v0.0.40`, JWT auth) behind HTTPS on port `6820`:
+`ubuntu24-slurm` also runs `slurmrestd` (API `v0.0.40`, `/slurm/...` and `/slurmdb/...` endpoints, JWT auth) behind HTTPS on port `6820`:
 
 ```console
 docker run --hostname slurm -p 6820:6820 <id-image>
