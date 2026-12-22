@@ -6,7 +6,7 @@ on:
 permissions: {}
 
 jobs:
-  build:
+  build-24:
     runs-on: ubuntu-latest
     permissions:
       packages: write
@@ -29,3 +29,28 @@ jobs:
         run:  docker build images/ubuntu24-slurm-multipy --tag ghcr.io/fractal-analytics-platform/ubuntu24-slurm-multipy:0.1
       - name: Push Docker Image
         run: docker push ghcr.io/fractal-analytics-platform/ubuntu24-slurm-multipy:0.1
+
+  build-26:
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Login
+        env:
+            GITHUB_ACTOR: ${{ github.actor }}
+        run: echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
+
+      - name: Build the Docker image Ubuntu26-slurm
+        run:  docker build images/ubuntu26-slurm --tag ghcr.io/fractal-analytics-platform/ubuntu26-slurm:0.1
+      - name: Push Docker Image
+        run: docker push ghcr.io/fractal-analytics-platform/ubuntu26-slurm:0.1
+
+      - name: Build the Docker image Ubuntu26-slurm-multipy
+        run:  docker build images/ubuntu26-slurm-multipy --tag ghcr.io/fractal-analytics-platform/ubuntu26-slurm-multipy:0.1
+      - name: Push Docker Image
+        run: docker push ghcr.io/fractal-analytics-platform/ubuntu26-slurm-multipy:0.1
+
