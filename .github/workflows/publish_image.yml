@@ -47,7 +47,7 @@ jobs:
       - name: Build the Docker image Ubuntu26-slurm
         run:  docker build images/ubuntu26-slurm --tag ghcr.io/fractal-analytics-platform/ubuntu26-slurm:0.1
       - name: Push Docker Image
-        run: docker push ghcr.io/fractal-analytics-platform/ubuntu24-slurm:0.1
+        run: docker push ghcr.io/fractal-analytics-platform/ubuntu26-slurm:0.1
 
       - name: Build the Docker image Ubuntu26-slurm-multipy
         run:  docker build images/ubuntu26-slurm-multipy --tag ghcr.io/fractal-analytics-platform/ubuntu26-slurm-multipy:0.1
