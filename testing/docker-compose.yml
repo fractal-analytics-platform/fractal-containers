@@ -6,7 +6,7 @@ services:
     ports:
       - 5433:5433
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - db_data:/var/lib/postgresql/18/docker
     command:
       -p 5433
     environment:
