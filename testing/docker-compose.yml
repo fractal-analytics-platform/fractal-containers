@@ -1,12 +1,12 @@
 services:
   db:
     container_name: fractal-db
-    image: postgres:15.4-alpine
+    image: postgres:18.7-alpine3.25
     restart: always
     ports:
       - 5433:5433
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - db_data:/var/lib/postgresql/18/docker
     command:
       -p 5433
     environment:
