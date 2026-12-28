@@ -4,7 +4,7 @@ services:
     cpus: 1.0
     mem_limit: "1G"
     container_name: fractal-db
-    image: postgres:15.4-alpine
+    image: postgres:18.7-alpine3.25
     restart: always
     ports:
       - 5433:5433
@@ -25,7 +25,7 @@ services:
       timeout: 5s
       retries: 5
     volumes:
-      - postgres_db:/var/lib/postgresql/data
+      - postgres_db:/var/lib/postgresql/18/docker
     networks:
       - fractal
 
